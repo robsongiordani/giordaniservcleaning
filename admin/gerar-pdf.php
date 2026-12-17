@@ -44,6 +44,19 @@ function base64Image($path){
     return 'data:image/' . $type . ';base64,' . base64_encode($data);
 }
 
+$observacoesTexto = trim($orcamento['observacoes'] ?? '');
+
+$observacoesHtml = '';
+
+if ($observacoesTexto !== '') {
+    $observacoesHtml = '
+    <div class="cliente-box">
+        <strong>Observações:</strong>
+        <p>' . nl2br(htmlspecialchars($observacoesTexto, ENT_QUOTES, 'UTF-8')) . '</p>
+    </div>
+    ';
+}
+
 $logo =
 base64Image(
 __DIR__ . '/../assets/img/logo.png'
@@ -59,7 +72,7 @@ $html = '
 <style>
 
 @page {
-    margin: 20px;
+    margin: 10px;
 }
 
 body{
@@ -68,9 +81,9 @@ body{
 
     color:#0f172a;
 
-    font-size:12px;
+    font-size:10px;
 
-    padding:25px;
+    padding:7px;
 }
 
 .container{
@@ -79,7 +92,7 @@ body{
 
     border-radius:20px;
 
-    padding:30px;
+    padding:16px;
 }
 
 .header-table{
@@ -88,7 +101,7 @@ body{
 
     border:none;
 
-    margin-bottom:25px;
+    margin-bottom:12px;
 }
 
 .header-table td{
@@ -100,19 +113,19 @@ body{
 
 .logo{
 
-    width:120px;
+    width:95px;
 
     margin-bottom:10px;
 }
 
 .caricatura{
 
-    width:180px;
+    width:140px;
 }
 
 .title{
 
-    font-size:32px;
+    font-size:25px;
 
     color:#1e3a8a;
 
@@ -130,9 +143,9 @@ body{
 
 .orcamento-title{
 
-    margin-top:20px;
+    margin-top:10px;
 
-    font-size:20px;
+    font-size:17px;
 
     color:#2563eb;
 
@@ -143,11 +156,11 @@ body{
 
     background:#f8fafc;
 
-    padding:15px;
+    padding:9px;
 
     border-radius:12px;
 
-    margin-top:20px;
+    margin-top:10px;
 
     border:1px solid #e2e8f0;
 }
@@ -163,7 +176,7 @@ table.servicos{
 
     border-collapse:collapse;
 
-    margin-top:25px;
+    margin-top:12px;
 }
 
 table.servicos th{
@@ -172,20 +185,20 @@ table.servicos th{
 
     color:white;
 
-    padding:12px;
+    padding:7px;
 
     text-align:left;
 
-    font-size:12px;
+    font-size:10px;
 }
 
 table.servicos td{
 
     border:1px solid #dbeafe;
 
-    padding:12px;
+    padding:7px;
 
-    font-size:12px;
+    font-size:10px;
 
     color:#000000;
 }
@@ -198,7 +211,7 @@ table.servicos td{
 
 .total{
 
-    margin-top:25px;
+    margin-top:12px;
 
     text-align:right;
 }
@@ -207,12 +220,12 @@ table.servicos td{
 
     color:#2563eb;
 
-    font-size:28px;
+    font-size:21px;
 }
 
 .footer{
 
-    margin-top:40px;
+    margin-top:15px;
 
     text-align:center;
 
@@ -312,6 +325,8 @@ ORÇAMENTO #'.$orcamento['id'].'
 </p>
 
 </div>
+
+'.$observacoesHtml.'
 
 <table class="servicos">
 
